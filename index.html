@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Capture — Nhận diện khuôn mặt</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Auto Capture</h1>
+    <p class="subtitle">Nhìn thẳng vào camera — ảnh sẽ tự động được chụp và lưu</p>
+
+    <!-- Khu vực video và overlay bounding box -->
+    <div class="video-wrapper">
+      <video id="video" autoplay muted playsinline></video>
+      <!-- Canvas vẽ bounding box khuôn mặt đè lên video -->
+      <canvas id="overlay-canvas"></canvas>
+    </div>
+
+    <!-- Trạng thái realtime -->
+    <div id="status" class="status status-waiting">Đang khởi tạo...</div>
+
+    <!-- Thanh tiến trình đếm ngược 500 ms -->
+    <div class="progress-container" id="progress-container">
+      <div class="progress-bar" id="progress-bar"></div>
+      <span class="progress-label">Đang chụp...</span>
+    </div>
+
+    <!-- Canvas ẩn dùng để render ảnh capture -->
+    <canvas id="capture-canvas" style="display:none;"></canvas>
+
+    <!-- Khu vực hiển thị ảnh đã chụp + nút Chụp lại -->
+    <div id="captured-section" class="captured-section">
+      <h2>Ảnh đã lưu</h2>
+      <img id="preview-img" alt="Ảnh vừa chụp" />
+      <p id="saved-filename" class="saved-filename"></p>
+      <button id="retake-btn" class="btn">&#8635; Chụp lại</button>
+    </div>
+
+    <!-- Hướng dẫn ngắn -->
+    <p class="hint">
+      Mở bằng Chrome. Nếu camera không hoạt động khi mở file trực tiếp, chạy:<br />
+      <code>npx http-server</code> rồi truy cập <code>http://localhost:8080</code><br />
+      Ảnh được lưu vào thư mục <strong>Downloads</strong> của trình duyệt.
+    </p>
+  </div>
+
+  <!--
+    MediaPipe Face Mesh — phiên bản stable 0.4.1633559619
+    WASM và model files được tải tự động qua locateFile() trong script.js
+  -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/face_mesh.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <script src="script.js"></script>
+</body>
+</html>
